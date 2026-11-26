@@ -1,0 +1,65 @@
+import * as THREE from 'three';
+import type { DimensionDescriptor } from '../dimensionTypes';
+
+export const MONOLITH_DESCRIPTOR: DimensionDescriptor = {
+  id: 'monolith',
+  name: 'The Monolith',
+  dimensionType: 'architectural',
+  movementMode: 'impossible-float',
+  load: () =>
+    import('./MonolithWorld').then((mod) => ({
+      default: mod.MonolithWorld,
+    })),
+  cameraProfile: {
+    initialPosition: new THREE.Vector3(0, 0.8, 10.6),
+    initialYaw: 0,
+    initialPitch: -0.05,
+    minOriginDistance: 2.6,
+    maxOriginRadius: 18.0,
+    maxPitch: 1.05,
+    moveSpeed: 6.2,
+    zoomStepSpeed: 3.0,
+    parallaxX: 0.32,
+    parallaxY: 0.22,
+    positionDamping: 5.2,
+    rotationDamping: 7.0,
+  },
+  interactionConfig: {
+    allowLookDrag: true,
+    allowKeyboardMove: true,
+    allowScrollZoom: true,
+    allowFocusZoom: true,
+    lookSensitivityScale: 1.0,
+    zoomSensitivityScale: 1.0,
+    buoyancyAmplitude: 0,
+    buoyancyFrequency: 0,
+    ambientDriftSpeed: 0,
+  },
+  lightingConfig: {
+    background: '#160b07',
+    fogColor: '#22100a',
+    fogDensity: 0.028,
+    ambientColor: '#94624c',
+    ambientIntensity: 0.42,
+    keyLightColor: '#ff9e5e',
+    keyLightIntensity: 48,
+    rimLightColor: '#64748b',
+    rimLightIntensity: 22,
+  },
+  audioConfig: {
+    trackId: 'monolith-desert-void',
+    droneHz: 58.27,
+    harmonicRatio: 1.5,
+    filterCutoffHz: 310,
+    volume: 0.48,
+  },
+  entryOffset: [0, 1.8, 14.5],
+  connections: ['ember', 'chronos', 'impossible', 'void'],
+  generationMetadata: {
+    seed: 6101,
+    procedural: false,
+    depthLevel: 2,
+    paletteHint: ['#ff9e5e', '#d97742'],
+    tags: ['desert', 'monolith', 'eclipse'],
+  },
+};

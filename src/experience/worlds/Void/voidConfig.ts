@@ -1,0 +1,66 @@
+import * as THREE from 'three';
+import type { DimensionDescriptor } from '../dimensionTypes';
+
+export const VOID_DESCRIPTOR: DimensionDescriptor = {
+  id: 'void',
+  name: 'The Void',
+  dimensionType: 'void',
+  movementMode: 'void-drift',
+  load: () =>
+    import('./VoidWorld').then((mod) => ({
+      default: mod.VoidWorld,
+    })),
+  cameraProfile: {
+    initialPosition: new THREE.Vector3(0, 0, 9.2),
+    initialYaw: 0,
+    initialPitch: 0,
+    minOriginDistance: 2.35,
+    maxOriginRadius: 16.0,
+    maxPitch: 1.12,
+    maxYaw: null,
+    moveSpeed: 5.4,
+    zoomStepSpeed: 2.8,
+    parallaxX: 0.42,
+    parallaxY: 0.28,
+    positionDamping: 5.5,
+    rotationDamping: 7.5,
+  },
+  interactionConfig: {
+    allowLookDrag: true,
+    allowKeyboardMove: true,
+    allowScrollZoom: true,
+    allowFocusZoom: true,
+    lookSensitivityScale: 1.0,
+    zoomSensitivityScale: 1.0,
+    buoyancyAmplitude: 0,
+    buoyancyFrequency: 0,
+    ambientDriftSpeed: 0,
+  },
+  lightingConfig: {
+    background: '#020207',
+    fogColor: '#04030e',
+    fogDensity: 0.032,
+    ambientColor: '#5869b8',
+    ambientIntensity: 0.22,
+    keyLightColor: '#8fa8ff',
+    keyLightIntensity: 24,
+    rimLightColor: '#6a3ee8',
+    rimLightIntensity: 14,
+  },
+  audioConfig: {
+    trackId: 'void-sub-drone',
+    droneHz: 55,
+    harmonicRatio: 1.5,
+    filterCutoffHz: 260,
+    volume: 0.45,
+  },
+  entryOffset: [0, 0, 12.8],
+  connections: ['impossible', 'celestial', 'wormhole', 'fractal'],
+  generationMetadata: {
+    seed: 4207,
+    procedural: true,
+    depthLevel: 0,
+    paletteHint: ['#7f9cf5', '#8b5cf6'],
+    tags: ['origin', 'dark', 'void'],
+  },
+};

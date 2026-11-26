@@ -1,0 +1,65 @@
+import * as THREE from 'three';
+import type { DimensionDescriptor } from '../dimensionTypes';
+
+export const ETERNITY_DESCRIPTOR: DimensionDescriptor = {
+  id: 'eternity',
+  name: 'The Eternity Loom',
+  dimensionType: 'architectural',
+  movementMode: 'fractal-recursive',
+  load: () =>
+    import('./EternityWorld').then((mod) => ({
+      default: mod.EternityWorld,
+    })),
+  cameraProfile: {
+    initialPosition: new THREE.Vector3(0, 0, 9.6),
+    initialYaw: 0,
+    initialPitch: 0,
+    minOriginDistance: 2.6,
+    maxOriginRadius: 17.0,
+    maxPitch: 1.1,
+    moveSpeed: 5.5,
+    zoomStepSpeed: 2.8,
+    parallaxX: 0.48,
+    parallaxY: 0.34,
+    positionDamping: 4.8,
+    rotationDamping: 6.0,
+  },
+  interactionConfig: {
+    allowLookDrag: true,
+    allowKeyboardMove: true,
+    allowScrollZoom: true,
+    allowFocusZoom: false,
+    lookSensitivityScale: 1.0,
+    zoomSensitivityScale: 1.15,
+    buoyancyAmplitude: 0,
+    buoyancyFrequency: 0,
+    ambientDriftSpeed: 0,
+  },
+  lightingConfig: {
+    background: '#06070c',
+    fogColor: '#0c101c',
+    fogDensity: 0.024,
+    ambientColor: '#fde68a',
+    ambientIntensity: 0.38,
+    keyLightColor: '#fef08a',
+    keyLightIntensity: 48,
+    rimLightColor: '#34d399',
+    rimLightIntensity: 24,
+  },
+  audioConfig: {
+    trackId: 'impossible-eternity-loom',
+    droneHz: 65.41,
+    harmonicRatio: 2.0,
+    filterCutoffHz: 780,
+    volume: 0.48,
+  },
+  entryOffset: [0, 0, 13.6],
+  connections: ['singularity', 'wormhole', 'celestial', 'void'],
+  generationMetadata: {
+    seed: 15505,
+    procedural: false,
+    depthLevel: 6,
+    paletteHint: ['#fef08a', '#34d399'],
+    tags: ['dyson', 'infinity', 'mirror-loom'],
+  },
+};

@@ -1,0 +1,65 @@
+import * as THREE from 'three';
+import type { DimensionDescriptor } from '../dimensionTypes';
+
+export const CHRONOS_DESCRIPTOR: DimensionDescriptor = {
+  id: 'chronos',
+  name: 'The Chronos',
+  dimensionType: 'recursive',
+  movementMode: 'void-drift',
+  load: () =>
+    import('./ChronosWorld').then((mod) => ({
+      default: mod.ChronosWorld,
+    })),
+  cameraProfile: {
+    initialPosition: new THREE.Vector3(0, 0, 9.4),
+    initialYaw: 0,
+    initialPitch: 0,
+    minOriginDistance: 2.5,
+    maxOriginRadius: 16.5,
+    maxPitch: 1.15,
+    moveSpeed: 5.8,
+    zoomStepSpeed: 2.9,
+    parallaxX: 0.4,
+    parallaxY: 0.28,
+    positionDamping: 6.2,
+    rotationDamping: 8.0,
+  },
+  interactionConfig: {
+    allowLookDrag: true,
+    allowKeyboardMove: true,
+    allowScrollZoom: true,
+    allowFocusZoom: true,
+    lookSensitivityScale: 1.0,
+    zoomSensitivityScale: 1.0,
+    buoyancyAmplitude: 0,
+    buoyancyFrequency: 0,
+    ambientDriftSpeed: 0,
+  },
+  lightingConfig: {
+    background: '#040812',
+    fogColor: '#071226',
+    fogDensity: 0.03,
+    ambientColor: '#6488b8',
+    ambientIntensity: 0.4,
+    keyLightColor: '#38bdf8',
+    keyLightIntensity: 38,
+    rimLightColor: '#e2e8f0',
+    rimLightIntensity: 24,
+  },
+  audioConfig: {
+    trackId: 'fractal-chronos-tick',
+    droneHz: 98,
+    harmonicRatio: 2.0,
+    filterCutoffHz: 840,
+    volume: 0.45,
+  },
+  entryOffset: [0, 0, 13.0],
+  connections: ['fractal', 'impossible', 'celestial'],
+  generationMetadata: {
+    seed: 9404,
+    procedural: false,
+    depthLevel: 3,
+    paletteHint: ['#38bdf8', '#e2e8f0'],
+    tags: ['clockwork', 'temporal', 'silver'],
+  },
+};

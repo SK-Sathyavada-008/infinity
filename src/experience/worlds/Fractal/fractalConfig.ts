@@ -1,0 +1,66 @@
+import * as THREE from 'three';
+import type { DimensionDescriptor } from '../dimensionTypes';
+
+export const FRACTAL_DESCRIPTOR: DimensionDescriptor = {
+  id: 'fractal',
+  name: 'The Fractal',
+  dimensionType: 'recursive',
+  movementMode: 'fractal-recursive',
+  load: () =>
+    import('./FractalWorld').then((mod) => ({
+      default: mod.FractalWorld,
+    })),
+  cameraProfile: {
+    initialPosition: new THREE.Vector3(0, 0, 8.2),
+    initialYaw: 0,
+    initialPitch: 0,
+    minOriginDistance: 2.2,
+    maxOriginRadius: 14.0,
+    maxPitch: 0.85,
+    maxYaw: null,
+    moveSpeed: 4.5,
+    zoomStepSpeed: 2.6,
+    parallaxX: 0.55,
+    parallaxY: 0.4,
+    positionDamping: 5.0,
+    rotationDamping: 6.5,
+  },
+  interactionConfig: {
+    allowLookDrag: true,
+    allowKeyboardMove: true,
+    allowScrollZoom: true,
+    allowFocusZoom: false,
+    lookSensitivityScale: 0.95,
+    zoomSensitivityScale: 1.25,
+    buoyancyAmplitude: 0,
+    buoyancyFrequency: 0,
+    ambientDriftSpeed: 0,
+  },
+  lightingConfig: {
+    background: '#05030a',
+    fogColor: '#090412',
+    fogDensity: 0.038,
+    ambientColor: '#7a52a8',
+    ambientIntensity: 0.34,
+    keyLightColor: '#ff7a59',
+    keyLightIntensity: 36,
+    rimLightColor: '#a855f7',
+    rimLightIntensity: 26,
+  },
+  audioConfig: {
+    trackId: 'fractal-harmonic-pulse',
+    droneHz: 82.4,
+    harmonicRatio: 2.0,
+    filterCutoffHz: 860,
+    volume: 0.46,
+  },
+  entryOffset: [0, 0, 11.8],
+  connections: ['chronos', 'hyperbolic', 'ember', 'void', 'deep', 'impossible', 'fractal-echo', 'liquid'],
+  generationMetadata: {
+    seed: 8801,
+    procedural: true,
+    depthLevel: 4,
+    paletteHint: ['#ff7a59', '#a855f7'],
+    tags: ['recursive', 'nested', 'infinite'],
+  },
+};

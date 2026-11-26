@@ -1,0 +1,66 @@
+import * as THREE from 'three';
+import type { DimensionDescriptor } from '../dimensionTypes';
+
+export const DEEP_DESCRIPTOR: DimensionDescriptor = {
+  id: 'deep',
+  name: 'The Deep',
+  dimensionType: 'abyssal',
+  movementMode: 'deep-buoyancy',
+  load: () =>
+    import('./DeepWorld').then((mod) => ({
+      default: mod.DeepWorld,
+    })),
+  cameraProfile: {
+    initialPosition: new THREE.Vector3(0, -0.3, 9.5),
+    initialYaw: 0,
+    initialPitch: 0.04,
+    minOriginDistance: 2.4,
+    maxOriginRadius: 16.5,
+    maxPitch: 1.05,
+    maxYaw: null,
+    moveSpeed: 3.6,
+    zoomStepSpeed: 1.9,
+    parallaxX: 0.5,
+    parallaxY: 0.35,
+    positionDamping: 2.1,
+    rotationDamping: 3.0,
+  },
+  interactionConfig: {
+    allowLookDrag: true,
+    allowKeyboardMove: true,
+    allowScrollZoom: true,
+    allowFocusZoom: true,
+    lookSensitivityScale: 0.8,
+    zoomSensitivityScale: 0.8,
+    buoyancyAmplitude: 0.22,
+    buoyancyFrequency: 0.42,
+    ambientDriftSpeed: 0.18,
+  },
+  lightingConfig: {
+    background: '#010a14',
+    fogColor: '#021526',
+    fogDensity: 0.044,
+    ambientColor: '#125e8a',
+    ambientIntensity: 0.38,
+    keyLightColor: '#22f2e0',
+    keyLightIntensity: 32,
+    rimLightColor: '#6c63ff',
+    rimLightIntensity: 20,
+  },
+  audioConfig: {
+    trackId: 'deep-abyss-current',
+    droneHz: 46.2,
+    harmonicRatio: 1.25,
+    filterCutoffHz: 210,
+    volume: 0.52,
+  },
+  entryOffset: [0, 1.4, 13.0],
+  connections: ['fractal', 'ember', 'deep-trench', 'liquid', 'void'],
+  generationMetadata: {
+    seed: 5519,
+    procedural: true,
+    depthLevel: 3,
+    paletteHint: ['#14f1d9', '#7c6cff'],
+    tags: ['underwater', 'bioluminescent', 'buoyant'],
+  },
+};

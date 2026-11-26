@@ -1,0 +1,65 @@
+import * as THREE from 'three';
+import type { DimensionDescriptor } from '../dimensionTypes';
+
+export const EMBER_DESCRIPTOR: DimensionDescriptor = {
+  id: 'ember',
+  name: 'The Ember',
+  dimensionType: 'abyssal',
+  movementMode: 'impossible-float',
+  load: () =>
+    import('./EmberWorld').then((mod) => ({
+      default: mod.EmberWorld,
+    })),
+  cameraProfile: {
+    initialPosition: new THREE.Vector3(0, 0.2, 8.8),
+    initialYaw: 0,
+    initialPitch: 0,
+    minOriginDistance: 2.5,
+    maxOriginRadius: 16.5,
+    maxPitch: 1.12,
+    moveSpeed: 6.4,
+    zoomStepSpeed: 3.1,
+    parallaxX: 0.44,
+    parallaxY: 0.3,
+    positionDamping: 5.6,
+    rotationDamping: 7.2,
+  },
+  interactionConfig: {
+    allowLookDrag: true,
+    allowKeyboardMove: true,
+    allowScrollZoom: true,
+    allowFocusZoom: true,
+    lookSensitivityScale: 1.05,
+    zoomSensitivityScale: 1.05,
+    buoyancyAmplitude: 0.08,
+    buoyancyFrequency: 0.7,
+    ambientDriftSpeed: 0,
+  },
+  lightingConfig: {
+    background: '#0d0302',
+    fogColor: '#1a0604',
+    fogDensity: 0.034,
+    ambientColor: '#9c3d28',
+    ambientIntensity: 0.34,
+    keyLightColor: '#ff5722',
+    keyLightIntensity: 46,
+    rimLightColor: '#fbbf24',
+    rimLightIntensity: 26,
+  },
+  audioConfig: {
+    trackId: 'deep-ember-core',
+    droneHz: 49,
+    harmonicRatio: 1.333,
+    filterCutoffHz: 240,
+    volume: 0.5,
+  },
+  entryOffset: [0, 0.8, 12.6],
+  connections: ['monolith', 'fractal', 'deep'],
+  generationMetadata: {
+    seed: 8303,
+    procedural: false,
+    depthLevel: 3,
+    paletteHint: ['#ff5722', '#fbbf24'],
+    tags: ['magma', 'embers', 'volcanic'],
+  },
+};

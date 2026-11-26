@@ -1,0 +1,66 @@
+import * as THREE from 'three';
+import type { DimensionDescriptor } from '../dimensionTypes';
+
+export const LIQUID_DESCRIPTOR: DimensionDescriptor = {
+  id: 'liquid',
+  name: 'The Liquid World',
+  dimensionType: 'fluid',
+  movementMode: 'liquid-glide',
+  load: () =>
+    import('./LiquidWorld').then((mod) => ({
+      default: mod.LiquidWorld,
+    })),
+  cameraProfile: {
+    initialPosition: new THREE.Vector3(0, 1.8, 8.6),
+    initialYaw: 0,
+    initialPitch: -0.18,
+    minOriginDistance: 2.5,
+    maxOriginRadius: 15.5,
+    maxPitch: 0.95,
+    maxYaw: null,
+    moveSpeed: 4.8,
+    zoomStepSpeed: 2.5,
+    parallaxX: 0.72,
+    parallaxY: 0.45,
+    positionDamping: 2.6,
+    rotationDamping: 3.4,
+  },
+  interactionConfig: {
+    allowLookDrag: true,
+    allowKeyboardMove: true,
+    allowScrollZoom: true,
+    allowFocusZoom: true,
+    lookSensitivityScale: 0.9,
+    zoomSensitivityScale: 0.95,
+    buoyancyAmplitude: 0.08,
+    buoyancyFrequency: 0.55,
+    ambientDriftSpeed: 0.12,
+  },
+  lightingConfig: {
+    background: '#050814',
+    fogColor: '#071122',
+    fogDensity: 0.028,
+    ambientColor: '#76b5d8',
+    ambientIntensity: 0.4,
+    keyLightColor: '#8ef9f3',
+    keyLightIntensity: 38,
+    rimLightColor: '#f472b6',
+    rimLightIntensity: 24,
+  },
+  audioConfig: {
+    trackId: 'liquid-shimmer',
+    droneHz: 65.4,
+    harmonicRatio: 1.618,
+    filterCutoffHz: 680,
+    volume: 0.48,
+  },
+  entryOffset: [0, 3.0, 12.2],
+  connections: ['deep', 'verdant', 'impossible', 'void'],
+  generationMetadata: {
+    seed: 3102,
+    procedural: false,
+    depthLevel: 2,
+    paletteHint: ['#6ef3d6', '#f472b6'],
+    tags: ['fluid', 'iridescent', 'reactive'],
+  },
+};

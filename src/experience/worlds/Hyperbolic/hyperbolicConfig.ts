@@ -1,0 +1,65 @@
+import * as THREE from 'three';
+import type { DimensionDescriptor } from '../dimensionTypes';
+
+export const HYPERBOLIC_DESCRIPTOR: DimensionDescriptor = {
+  id: 'hyperbolic',
+  name: 'The Hyperbolic',
+  dimensionType: 'architectural',
+  movementMode: 'impossible-float',
+  load: () =>
+    import('./HyperbolicWorld').then((mod) => ({
+      default: mod.HyperbolicWorld,
+    })),
+  cameraProfile: {
+    initialPosition: new THREE.Vector3(0, 0, 8.6),
+    initialYaw: 0,
+    initialPitch: 0,
+    minOriginDistance: 2.2,
+    maxOriginRadius: 16.0,
+    maxPitch: 1.25,
+    moveSpeed: 6.5,
+    zoomStepSpeed: 3.0,
+    parallaxX: 0.45,
+    parallaxY: 0.35,
+    positionDamping: 6.0,
+    rotationDamping: 7.5,
+  },
+  interactionConfig: {
+    allowLookDrag: true,
+    allowKeyboardMove: true,
+    allowScrollZoom: true,
+    allowFocusZoom: true,
+    lookSensitivityScale: 1.1,
+    zoomSensitivityScale: 1.1,
+    buoyancyAmplitude: 0,
+    buoyancyFrequency: 0,
+    ambientDriftSpeed: 0,
+  },
+  lightingConfig: {
+    background: '#040610',
+    fogColor: '#070b1e',
+    fogDensity: 0.026,
+    ambientColor: '#7dd3fc',
+    ambientIntensity: 0.38,
+    keyLightColor: '#38bdf8',
+    keyLightIntensity: 36,
+    rimLightColor: '#f472b6',
+    rimLightIntensity: 24,
+  },
+  audioConfig: {
+    trackId: 'impossible-hyperbolic-tesseract',
+    droneHz: 87.31,
+    harmonicRatio: 1.333,
+    filterCutoffHz: 680,
+    volume: 0.46,
+  },
+  entryOffset: [0, 0.8, 12.2],
+  connections: ['klein', 'wormhole', 'impossible', 'fractal'],
+  generationMetadata: {
+    seed: 13303,
+    procedural: false,
+    depthLevel: 5,
+    paletteHint: ['#38bdf8', '#f472b6'],
+    tags: ['tesseract', '4d', 'raymarched', 'infinity'],
+  },
+};

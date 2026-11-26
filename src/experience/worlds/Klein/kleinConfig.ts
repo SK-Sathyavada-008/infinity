@@ -1,0 +1,65 @@
+import * as THREE from 'three';
+import type { DimensionDescriptor } from '../dimensionTypes';
+
+export const KLEIN_DESCRIPTOR: DimensionDescriptor = {
+  id: 'klein',
+  name: 'The Klein Loop',
+  dimensionType: 'fluid',
+  movementMode: 'liquid-glide',
+  load: () =>
+    import('./KleinWorld').then((mod) => ({
+      default: mod.KleinWorld,
+    })),
+  cameraProfile: {
+    initialPosition: new THREE.Vector3(0, 0.4, 9.0),
+    initialYaw: 0,
+    initialPitch: -0.04,
+    minOriginDistance: 2.5,
+    maxOriginRadius: 16.5,
+    maxPitch: 1.15,
+    moveSpeed: 5.2,
+    zoomStepSpeed: 2.6,
+    parallaxX: 0.6,
+    parallaxY: 0.4,
+    positionDamping: 3.4,
+    rotationDamping: 4.8,
+  },
+  interactionConfig: {
+    allowLookDrag: true,
+    allowKeyboardMove: true,
+    allowScrollZoom: true,
+    allowFocusZoom: true,
+    lookSensitivityScale: 1.0,
+    zoomSensitivityScale: 1.0,
+    buoyancyAmplitude: 0.06,
+    buoyancyFrequency: 0.4,
+    ambientDriftSpeed: 0,
+  },
+  lightingConfig: {
+    background: '#070312',
+    fogColor: '#100624',
+    fogDensity: 0.03,
+    ambientColor: '#c084fc',
+    ambientIntensity: 0.4,
+    keyLightColor: '#e879f9',
+    keyLightIntensity: 38,
+    rimLightColor: '#22d3ee',
+    rimLightIntensity: 26,
+  },
+  audioConfig: {
+    trackId: 'liquid-klein-topology',
+    droneHz: 77.78,
+    harmonicRatio: 1.618,
+    filterCutoffHz: 620,
+    volume: 0.48,
+  },
+  entryOffset: [0, 1.2, 12.8],
+  connections: ['eternity', 'hyperbolic', 'wormhole', 'liquid'],
+  generationMetadata: {
+    seed: 14404,
+    procedural: false,
+    depthLevel: 5,
+    paletteHint: ['#e879f9', '#22d3ee'],
+    tags: ['klein', 'mobius', 'topology', 'infinity'],
+  },
+};

@@ -1,0 +1,65 @@
+import * as THREE from 'three';
+import type { DimensionDescriptor } from '../dimensionTypes';
+
+export const VERDANT_DESCRIPTOR: DimensionDescriptor = {
+  id: 'verdant',
+  name: 'The Verdant',
+  dimensionType: 'abyssal',
+  movementMode: 'deep-buoyancy',
+  load: () =>
+    import('./VerdantWorld').then((mod) => ({
+      default: mod.VerdantWorld,
+    })),
+  cameraProfile: {
+    initialPosition: new THREE.Vector3(0, 0.3, 9.0),
+    initialYaw: 0,
+    initialPitch: -0.03,
+    minOriginDistance: 2.4,
+    maxOriginRadius: 16.0,
+    maxPitch: 1.05,
+    moveSpeed: 4.2,
+    zoomStepSpeed: 2.2,
+    parallaxX: 0.5,
+    parallaxY: 0.35,
+    positionDamping: 2.8,
+    rotationDamping: 4.0,
+  },
+  interactionConfig: {
+    allowLookDrag: true,
+    allowKeyboardMove: true,
+    allowScrollZoom: true,
+    allowFocusZoom: true,
+    lookSensitivityScale: 0.9,
+    zoomSensitivityScale: 0.9,
+    buoyancyAmplitude: 0.14,
+    buoyancyFrequency: 0.45,
+    ambientDriftSpeed: 0.14,
+  },
+  lightingConfig: {
+    background: '#030d09',
+    fogColor: '#061a12',
+    fogDensity: 0.034,
+    ambientColor: '#2a8f6e',
+    ambientIntensity: 0.4,
+    keyLightColor: '#34d399',
+    keyLightIntensity: 34,
+    rimLightColor: '#f472b6',
+    rimLightIntensity: 24,
+  },
+  audioConfig: {
+    trackId: 'liquid-verdant-canopy',
+    droneHz: 69.3,
+    harmonicRatio: 1.618,
+    filterCutoffHz: 560,
+    volume: 0.48,
+  },
+  entryOffset: [0, 1.4, 12.6],
+  connections: ['deep', 'celestial', 'liquid'],
+  generationMetadata: {
+    seed: 10505,
+    procedural: false,
+    depthLevel: 2,
+    paletteHint: ['#34d399', '#f472b6'],
+    tags: ['botanical', 'bioluminescent', 'blossom'],
+  },
+};

@@ -1,0 +1,65 @@
+import * as THREE from 'three';
+import type { DimensionDescriptor } from '../dimensionTypes';
+
+export const CELESTIAL_DESCRIPTOR: DimensionDescriptor = {
+  id: 'celestial',
+  name: 'The Celestial',
+  dimensionType: 'architectural',
+  movementMode: 'liquid-glide',
+  load: () =>
+    import('./CelestialWorld').then((mod) => ({
+      default: mod.CelestialWorld,
+    })),
+  cameraProfile: {
+    initialPosition: new THREE.Vector3(0, 0.6, 9.6),
+    initialYaw: 0,
+    initialPitch: -0.04,
+    minOriginDistance: 2.5,
+    maxOriginRadius: 17.0,
+    maxPitch: 1.15,
+    moveSpeed: 5.4,
+    zoomStepSpeed: 2.8,
+    parallaxX: 0.52,
+    parallaxY: 0.36,
+    positionDamping: 3.8,
+    rotationDamping: 5.0,
+  },
+  interactionConfig: {
+    allowLookDrag: true,
+    allowKeyboardMove: true,
+    allowScrollZoom: true,
+    allowFocusZoom: true,
+    lookSensitivityScale: 1.0,
+    zoomSensitivityScale: 1.0,
+    buoyancyAmplitude: 0.06,
+    buoyancyFrequency: 0.35,
+    ambientDriftSpeed: 0,
+  },
+  lightingConfig: {
+    background: '#0e0a1a',
+    fogColor: '#160f29',
+    fogDensity: 0.025,
+    ambientColor: '#cbb2ff',
+    ambientIntensity: 0.44,
+    keyLightColor: '#ffd166',
+    keyLightIntensity: 44,
+    rimLightColor: '#f472b6',
+    rimLightIntensity: 26,
+  },
+  audioConfig: {
+    trackId: 'impossible-celestial-choir',
+    droneHz: 110,
+    harmonicRatio: 1.5,
+    filterCutoffHz: 720,
+    volume: 0.46,
+  },
+  entryOffset: [0, 2.0, 13.4],
+  connections: ['verdant', 'chronos', 'void'],
+  generationMetadata: {
+    seed: 7202,
+    procedural: false,
+    depthLevel: 1,
+    paletteHint: ['#ffd166', '#f472b6'],
+    tags: ['astrolabe', 'aurora', 'gold'],
+  },
+};

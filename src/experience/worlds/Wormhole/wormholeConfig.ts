@@ -1,0 +1,65 @@
+import * as THREE from 'three';
+import type { DimensionDescriptor } from '../dimensionTypes';
+
+export const WORMHOLE_DESCRIPTOR: DimensionDescriptor = {
+  id: 'wormhole',
+  name: 'The Wormhole',
+  dimensionType: 'recursive',
+  movementMode: 'fractal-recursive',
+  load: () =>
+    import('./WormholeWorld').then((mod) => ({
+      default: mod.WormholeWorld,
+    })),
+  cameraProfile: {
+    initialPosition: new THREE.Vector3(0, 0, 7.6),
+    initialYaw: 0,
+    initialPitch: 0,
+    minOriginDistance: 2.0,
+    maxOriginRadius: 14.0,
+    maxPitch: 0.95,
+    moveSpeed: 5.4,
+    zoomStepSpeed: 3.0,
+    parallaxX: 0.6,
+    parallaxY: 0.42,
+    positionDamping: 4.5,
+    rotationDamping: 6.2,
+  },
+  interactionConfig: {
+    allowLookDrag: true,
+    allowKeyboardMove: true,
+    allowScrollZoom: true,
+    allowFocusZoom: false,
+    lookSensitivityScale: 1.0,
+    zoomSensitivityScale: 1.35,
+    buoyancyAmplitude: 0,
+    buoyancyFrequency: 0,
+    ambientDriftSpeed: 0,
+  },
+  lightingConfig: {
+    background: '#02040d',
+    fogColor: '#04091e',
+    fogDensity: 0.025,
+    ambientColor: '#60a5fa',
+    ambientIntensity: 0.35,
+    keyLightColor: '#38bdf8',
+    keyLightIntensity: 42,
+    rimLightColor: '#c084fc',
+    rimLightIntensity: 28,
+  },
+  audioConfig: {
+    trackId: 'fractal-wormhole-throat',
+    droneHz: 65.41,
+    harmonicRatio: 1.5,
+    filterCutoffHz: 940,
+    volume: 0.5,
+  },
+  entryOffset: [0, 0, 11.5],
+  connections: ['singularity', 'hyperbolic', 'klein', 'eternity', 'void'],
+  generationMetadata: {
+    seed: 11101,
+    procedural: false,
+    depthLevel: 5,
+    paletteHint: ['#38bdf8', '#c084fc'],
+    tags: ['wormhole', 'spacetime', 'tunnel'],
+  },
+};

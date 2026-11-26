@@ -1,0 +1,65 @@
+import * as THREE from 'three';
+import type { DimensionDescriptor } from '../dimensionTypes';
+
+export const SINGULARITY_DESCRIPTOR: DimensionDescriptor = {
+  id: 'singularity',
+  name: 'The Singularity',
+  dimensionType: 'void',
+  movementMode: 'liquid-glide',
+  load: () =>
+    import('./SingularityWorld').then((mod) => ({
+      default: mod.SingularityWorld,
+    })),
+  cameraProfile: {
+    initialPosition: new THREE.Vector3(0, 0.5, 9.8),
+    initialYaw: 0,
+    initialPitch: -0.04,
+    minOriginDistance: 3.0,
+    maxOriginRadius: 17.5,
+    maxPitch: 1.1,
+    moveSpeed: 4.8,
+    zoomStepSpeed: 2.5,
+    parallaxX: 0.45,
+    parallaxY: 0.3,
+    positionDamping: 3.2,
+    rotationDamping: 4.6,
+  },
+  interactionConfig: {
+    allowLookDrag: true,
+    allowKeyboardMove: true,
+    allowScrollZoom: true,
+    allowFocusZoom: true,
+    lookSensitivityScale: 0.95,
+    zoomSensitivityScale: 0.95,
+    buoyancyAmplitude: 0.05,
+    buoyancyFrequency: 0.32,
+    ambientDriftSpeed: 0,
+  },
+  lightingConfig: {
+    background: '#020104',
+    fogColor: '#070309',
+    fogDensity: 0.022,
+    ambientColor: '#fb923c',
+    ambientIntensity: 0.28,
+    keyLightColor: '#ffedd5',
+    keyLightIntensity: 52,
+    rimLightColor: '#60a5fa',
+    rimLightIntensity: 26,
+  },
+  audioConfig: {
+    trackId: 'deep-singularity-horizon',
+    droneHz: 38.89,
+    harmonicRatio: 1.5,
+    filterCutoffHz: 180,
+    volume: 0.52,
+  },
+  entryOffset: [0, 1.4, 14.0],
+  connections: ['wormhole', 'eternity', 'ember', 'void'],
+  generationMetadata: {
+    seed: 12202,
+    procedural: false,
+    depthLevel: 6,
+    paletteHint: ['#fb923c', '#60a5fa'],
+    tags: ['blackhole', 'lensing', 'accretion'],
+  },
+};

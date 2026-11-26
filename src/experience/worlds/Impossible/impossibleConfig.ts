@@ -1,0 +1,66 @@
+import * as THREE from 'three';
+import type { DimensionDescriptor } from '../dimensionTypes';
+
+export const IMPOSSIBLE_DESCRIPTOR: DimensionDescriptor = {
+  id: 'impossible',
+  name: 'The Impossible',
+  dimensionType: 'architectural',
+  movementMode: 'impossible-float',
+  load: () =>
+    import('./ImpossibleWorld').then((mod) => ({
+      default: mod.ImpossibleWorld,
+    })),
+  cameraProfile: {
+    initialPosition: new THREE.Vector3(0, 1.2, 10.2),
+    initialYaw: 0,
+    initialPitch: -0.08,
+    minOriginDistance: 2.2,
+    maxOriginRadius: 18.5,
+    maxPitch: 1.28,
+    maxYaw: null,
+    moveSpeed: 7.2,
+    zoomStepSpeed: 3.4,
+    parallaxX: 0.28,
+    parallaxY: 0.22,
+    positionDamping: 6.8,
+    rotationDamping: 8.5,
+  },
+  interactionConfig: {
+    allowLookDrag: true,
+    allowKeyboardMove: true,
+    allowScrollZoom: true,
+    allowFocusZoom: true,
+    lookSensitivityScale: 1.15,
+    zoomSensitivityScale: 1.1,
+    buoyancyAmplitude: 0.05,
+    buoyancyFrequency: 0.3,
+    ambientDriftSpeed: 0,
+  },
+  lightingConfig: {
+    background: '#0d0f17',
+    fogColor: '#121624',
+    fogDensity: 0.026,
+    ambientColor: '#a6b5d9',
+    ambientIntensity: 0.48,
+    keyLightColor: '#fff0d4',
+    keyLightIntensity: 55,
+    rimLightColor: '#5c7cfa',
+    rimLightIntensity: 26,
+  },
+  audioConfig: {
+    trackId: 'impossible-resonance',
+    droneHz: 73.4,
+    harmonicRatio: 1.333,
+    filterCutoffHz: 520,
+    volume: 0.5,
+  },
+  entryOffset: [0, 2.2, 14.2],
+  connections: ['monolith', 'liquid', 'fractal', 'void-nexus', 'void'],
+  generationMetadata: {
+    seed: 1924,
+    procedural: true,
+    depthLevel: 1,
+    paletteHint: ['#e6dfd3', '#d4a853'],
+    tags: ['architecture', 'non-euclidean', 'stairs'],
+  },
+};
